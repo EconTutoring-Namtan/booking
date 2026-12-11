@@ -220,7 +220,7 @@ async function initLiff(){
 }
 function flexMsg(p,est){
  const T=(t,o={})=>({type:'text',text:String(t||'-'),wrap:true,size:'sm',color:'#352316',...o});
- const row=(k,v)=>({type:'box',layout:'baseline',spacing:'md',contents:[T(k,{color:'#7A6555',flex:3}),T(v,{flex:7})]});
+ const row=(k,v)=>({type:'box',layout:'baseline',spacing:'md',contents:[T(k,{color:'#7A6555',flex:4}),T(v,{flex:6})]});
  const rows=[row('ชื่อ',`${p.nick} (${p.year})`),row('วิชา',p.sub),row('รูปแบบ',p.mode),row('แพ็กเกจ',p.pkg)];
  if(p.start)rows.push(row('เริ่มเรียน',p.start));
  if(p.ref)rows.push(row('เพื่อนชวนมา',p.ref));
@@ -232,9 +232,9 @@ function flexMsg(p,est){
    ...rows,{type:'separator',color:'#E9E0D5',margin:'lg'},
    T('เวลาที่สะดวก',{color:'#7A6555',margin:'lg'}),T(p.when),
    {type:'separator',color:'#E9E0D5',margin:'lg'},
-   {type:'box',layout:'horizontal',margin:'lg',spacing:'md',contents:[T('ราคาประมาณ',{color:'#7A6555',flex:3}),{type:'box',layout:'vertical',flex:7,spacing:'xs',contents:[T(estMain,{weight:'bold',color:'#482D28'}),...(estNote?[T(estNote,{size:'xs',color:'#A8968A'})]:[])]}]}]},
-  footer:{type:'box',layout:'vertical',backgroundColor:'#F7F2EB',paddingAll:'14px',contents:[
-   T('รอติดต่อกลับเพื่อยืนยัน · ตอบกลับช่วง 09:00–21:00',{size:'xs',color:'#7A6555',align:'center'})]},
+   {type:'box',layout:'horizontal',margin:'lg',spacing:'md',contents:[T('ราคาประมาณ',{color:'#7A6555',flex:4}),{type:'box',layout:'vertical',flex:6,spacing:'xs',contents:[T(estMain,{weight:'bold',color:'#482D28'}),...(estNote?[T(estNote,{size:'xs',color:'#A8968A'})]:[])]}]}]},
+  footer:{type:'box',layout:'vertical',backgroundColor:'#F7F2EB',paddingAll:'14px',spacing:'xs',contents:[
+   T('รอติดต่อกลับเพื่อยืนยัน',{size:'xs',color:'#7A6555',align:'center'}),T('ตอบกลับช่วง 09:00–21:00',{size:'xs',color:'#7A6555',align:'center'})]},
   styles:{footer:{separator:false}}}};
 }
 function chatText(p,est){

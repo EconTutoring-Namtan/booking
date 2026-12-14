@@ -43,6 +43,7 @@ body{margin:0;background:#F0E8DC;color:#352316;font:16px/1.55 'Prompt',system-ui
 .load{padding:40px 0;text-align:center;color:#7A6555;font-size:14px}
 form{display:flex;flex-direction:column;gap:16px}
 .lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.subh{font-size:12px;font-weight:400;color:#7A6555;margin-top:-2px}
 .lb small{font-weight:400;color:#7A6555;font-size:12px}
 .in{height:44px;border:1px solid #CDBCAD;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;color:#352316;background:#fff;width:100%}
 textarea.in{height:auto;padding:10px 12px;resize:vertical}
@@ -115,7 +116,7 @@ fieldset.err .chip{border-color:#C2410C}
 </div>
 <label class="lb">ชื่อ LINE *<input class="in" id="line"></label>
 <label class="lb">เบอร์โทรศัพท์ *<input class="in" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></label>
-<label class="lb">วิชา *<select class="in" id="sub"><option value="">เลือกวิชา</option><option>Gen Math (206171)</option><option>Math Econ (751209)</option><option>Stat Econ (751304)</option></select></label>
+<label class="lb">วิชา *<select class="in" id="sub"><option value="">เลือกวิชา</option><option>Gen Math (206171)</option><option>Math Econ (751209)</option><option>Stat Econ (751304)</option></select><span class="subh">สนใจมากกว่า 1 วิชา ส่งข้อมูลแยกวิชาละ 1 ครั้ง</span></label>
 <fieldset id="fmode"><legend>รูปแบบการเรียน *</legend><div class="seg">
 <label class="chip"><input type="radio" name="mode" value="ตัวต่อตัว">ตัวต่อตัว</label>
 <label class="chip"><input type="radio" name="mode" value="กลุ่ม 2–3 คน">กลุ่ม 2–3 คน</label>
@@ -184,7 +185,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbyOMVH-_nnlTSH-IQsbMKX_FL
 const LIFF_ID='2013129300-LO8NwGtP';    // LIFF ID จาก LINE Developers
 /* ==================================== */
 const $=id=>document.getElementById(id);
-let liffReady=false,inClient=false;
+let liffReady=false,inClient=false,lineUid='';
 let data=null,w=0,picked=[];
 const fmtDay=iso=>{const d=new Date(iso+'T00:00:00+07:00'),o={timeZone:'Asia/Bangkok'};
  return{dow:d.toLocaleDateString('th-TH',{...o,weekday:'short'}),n:d.toLocaleDateString('th-TH',{...o,day:'numeric'}),m:d.toLocaleDateString('th-TH',{...o,month:'short'})}};
@@ -218,6 +219,7 @@ async function initLiff(){
   await liff.init({liffId:LIFF_ID});liffReady=true;inClient=liff.isInClient();
   if(!liff.isLoggedIn()){if(!inClient)return;liff.login();return}
   const pr=await liff.getProfile();
+  if(pr&&pr.userId)lineUid=pr.userId;
   if(pr&&pr.displayName&&!$('line').value){$('line').value=pr.displayName}
  }catch(e){console.warn('LIFF',e)}
 }
@@ -292,7 +294,7 @@ $('f').addEventListener('submit',e=>{
  if(miss.length){$('msg').textContent='ยังไม่ได้กรอก: '+miss.join(', ');return}
  $('msg').textContent='';
  const est=estimate(),st=[val('start'),thDate($('sdate').value)].filter(Boolean).join(' ');
- const p={website:$('website').value,nick:$('nick').value,year:$('year').value,line:$('line').value,tel:$('tel').value,mail:$('mail').value,sub:$('sub').value,mode:val('mode'),pkg:$('pkg').value,start:st,when:$('when').value,topic:$('topic').value,slots:picked.join(','),old:$('old').checked,ref:$('ref').checked?$('refn').value:'',estimate:est.text};
+ const p={website:$('website').value,nick:$('nick').value,year:$('year').value,line:$('line').value,tel:$('tel').value,mail:$('mail').value,sub:$('sub').value,mode:val('mode'),pkg:$('pkg').value,start:st,when:$('when').value,topic:$('topic').value,slots:picked.join(','),uid:lineUid,old:$('old').checked,ref:$('ref').checked?$('refn').value:'',estimate:est.text};
  $('send').disabled=true;$('send').textContent='กำลังส่ง…';
  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(x=>x.json()).then(res=>{if(!res.ok)throw new Error(res.error);
   const rows=[['ชื่อ',`${p.nick} (${p.year})`],['LINE',p.line],['เบอร์โทร',p.tel],['วิชา',p.sub],['รูปแบบ',p.mode],['แพ็กเกจ',p.pkg],...(st?[['เริ่มเรียน',st]]:[]),['เวลาที่สะดวก',p.when],...(p.ref?[['เพื่อนชวนมา',p.ref]]:[])];

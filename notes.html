@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Notes · Econ tutor by Namtan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#482D28;--br:#885D43;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F0E8DC;color:#352316;font:16px/1.55 'Prompt',system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.page{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+.hd{background:#482D28;color:#fff;padding:28px 20px 22px;display:flex;flex-direction:column;gap:4px}
+.hd .oa{font-size:13px;color:#CDBCAD}.hd h1{margin:0;font-size:28px;line-height:1.15}.hd p{margin:0;font-size:14px;color:#F0E8DC}
+.bd{padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.srch{position:relative}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#7A6555;pointer-events:none}
+.srch input{width:100%;height:48px;border:1px solid #E9E0D5;border-radius:14px;background:#FBF8F4;padding:0 44px 0 44px;font:inherit;font-size:15px;color:#352316;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:#A8968A}
+.srch input:focus{outline:2px solid var(--acc);outline-offset:1px;background:#fff}
+.srch input::-webkit-search-cancel-button{display:none}
+.clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:20px;background:transparent;color:#7A6555;font-size:20px;cursor:pointer}
+.clr:hover{background:#F0E8DC}
+.seg{display:flex;gap:4px;background:#F6F2EC;border-radius:12px;padding:4px}
+.sg{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;color:#5E4A3E;cursor:pointer}
+.sg[aria-pressed=true]{background:#482D28;color:#fff;font-weight:600}
+.sg:not([aria-pressed=true]):hover{background:#E6DACD}
+.cnt{font-size:12.5px;color:#7A6555;margin:-4px 2px 0}
+.list{display:flex;flex-direction:column;gap:12px}
+.it{display:flex;gap:14px;text-align:left;width:100%;border:1px solid #E9E0D5;background:#fff;border-radius:16px;padding:12px;cursor:pointer}
+.it:hover{background:#FBF8F4}
+.th{flex:none;width:92px;aspect-ratio:3/4;border-radius:8px;background:#F0E8DC center/cover no-repeat;border:1px solid #E9E0D5}
+.inf{flex:1;display:flex;flex-direction:column;gap:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tg{font-size:11.5px;padding:1px 8px;border-radius:6px;background:#F7F2EB;color:#6B4430;border:1px solid #E9E0D5}
+.tt{font-weight:600;font-size:15.5px;line-height:1.35}
+.tc{font-size:12.5px;color:#885D43;font-weight:500;display:flex;align-items:center;gap:5px}
+.ds{font-size:13px;color:#5E4A3E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pr{font-weight:700;color:#482D28;font-size:17px}.pg{font-size:12px;color:#7A6555}
+.more{font-size:13px;color:var(--br);font-weight:500}
+.msg{text-align:center;color:#7A6555;font-size:14px;padding:40px 12px}
+.foot{font-size:12.5px;color:#7A6555;text-align:center;line-height:1.6}
+/* รายละเอียด */
+.dt{position:fixed;inset:0;background:#F0E8DC;overflow:auto;z-index:5;display:none}
+.dt.open{display:block}
+.dtp{max-width:480px;margin:0 auto;background:#fff;min-height:100%;padding-bottom:96px}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 8px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid #E9E0D5}
+.bk{width:44px;height:44px;border:0;border-radius:22px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.bk:hover{background:#F6F2EC}
+.bar b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.sec h2{margin:0;font-size:21px;line-height:1.3}
+.sec h3{margin:0;font-size:15px}
+.top{display:flex;gap:14px;padding:16px 18px 0;align-items:flex-start}
+.top .pic{flex:none;width:42%}
+.top .ti{flex:1;display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.top h2{margin:0;font-size:20px;line-height:1.3}
+.ovl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#885D43}
+.ovl i{font-style:normal;font-weight:500;color:#A8968A;letter-spacing:.04em}
+.meta{font-size:13px;color:#7A6555;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:8px;border-top:1px solid #E9E0D5;margin-top:2px}
+.meta span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:2px;background:#CDBCAD;vertical-align:middle;margin-right:8px}
+.pic{border:1px solid #E9E0D5;border-radius:12px;background:#F7F2EB;padding:0;cursor:zoom-in;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.pic img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#F0E8DC}
+.pic span{font-size:12px;padding:6px 8px;color:#5E4A3E;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.pic.ov{width:100%}
+.pic .rib{display:block;position:absolute;top:16px;right:-38px;width:140px;transform:rotate(45deg);background:#482D28;color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-align:center;padding:3px 0;box-shadow:0 2px 6px rgba(53,35,22,.25);pointer-events:none;z-index:1}.pic.ov img{aspect-ratio:16/10;object-fit:contain;background:#fff}
+.toc{margin:0;padding:0;list-style:none;border:1px solid #E9E0D5;border-radius:12px;overflow:hidden}
+.toc li{padding:9px 14px;font-size:14px;border-top:1px solid #F0E8DC}.toc li:first-child{border-top:0}
+.note{font-size:13px;color:#5E4A3E;background:#F7F2EB;border-radius:12px;padding:12px 14px;line-height:1.6}
+.buy{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#fff;border-top:1px solid #E9E0D5}
+.buyi{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.buyi div{flex:1;line-height:1.2}.buyi small{font-size:12px;color:#7A6555;display:block}.buyi strong{font-size:22px;color:#482D28}
+.btn{border:0;border-radius:12px;background:#482D28;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;cursor:pointer}
+.btn:hover{background:#5A3A33}.btn:disabled{opacity:.6;cursor:default}
+.clr:focus-visible,.sg:focus-visible,.it:focus-visible,.bk:focus-visible,.pic:focus-visible,.btn:focus-visible,.zx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* ซูมรูป */
+.zm{position:fixed;inset:0;background:#1E140F;z-index:9;display:none;flex-direction:column}
+.zm.open{display:flex}
+.zh{display:flex;justify-content:space-between;align-items:center;color:#F0E8DC;font-size:13px;padding:8px 8px 8px 16px}
+.zx{width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.zb{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;-webkit-overflow-scrolling:touch}
+.zw{position:relative;width:100%;max-width:900px;margin:auto;flex:none}
+.zw img{width:100%;height:auto;display:block;cursor:zoom-in}
+.zw.wm::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22150%22%3E%3Ctext%20x%3D%22120%22%20y%3D%2282%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-28%20120%2075%29%22%20font-family%3D%22Prompt%2Csans-serif%22%20font-size%3D%2230%22%20font-weight%3D%22600%22%20fill%3D%22%23482D28%22%20fill-opacity%3D%22.13%22%3ENamtan%3C/text%3E%3C/svg%3E") repeat;background-size:240px 150px}
+.zb.big{justify-content:flex-start}.zb.big .zw{width:250%;max-width:none;margin:0}.zb.big img{cursor:zoom-out}
+.zb.big .zw.wm::after{background-size:400px 250px}
+/* ส่งแล้ว */
+.done{display:none;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:72px 24px}
+.done.on{display:flex}.done h2{margin:0;font-size:22px}.done p{margin:0;color:#5E4A3E;font-size:14px}
+.cf{position:fixed;inset:0;z-index:7;display:none;align-items:flex-end;justify-content:center;background:rgba(30,20,15,.45)}
+.cf.open{display:flex}
+.cfp{width:100%;max-width:480px;background:#fff;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.6}}
+.cfh{width:40px;height:4px;border-radius:2px;background:#E9E0D5;align-self:center}
+.cfp h2{margin:0;font-size:19px}
+.cfi{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #E9E0D5;border-radius:14px}
+.cfi .th{width:64px}
+.cfi .inf{gap:3px}
+.cft{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#5E4A3E;padding:0 2px}
+.cft strong{font-size:22px;color:#482D28}
+.cfn{font-size:12.5px;color:#7A6555;line-height:1.6;margin:0}
+.cfb{display:flex;gap:10px}
+.cfb .btn{flex:1}
+.btn2{border:1px solid #E9E0D5;border-radius:12px;background:#fff;color:#482D28;font-weight:600;font-size:16px;padding:13px 18px;cursor:pointer}
+.btn2:hover{background:#F6F2EC}.btn2:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.oid{font-size:13px;color:#5E4A3E;background:#F7F2EB;border-radius:10px;padding:8px 14px}.oid b{color:#482D28;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.cfp{animation:none}}
+.ok{width:64px;height:64px;border-radius:32px;background:#F7F2EB;display:grid;place-items:center}
+.sk{background:linear-gradient(90deg,#F3EDE6 0,#FAF7F3 50%,#F3EDE6 100%);background-size:200% 100%;animation:sk 1.2s infinite linear;border-radius:16px;height:126px}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</head>
+<body>
+<div class="page" id="main">
+ <header class="hd">
+  <span class="oa">Econ tutor by Namtan</span>
+  <h1>Study Notes</h1>
+  <p>ชีทสรุปวิชา Econ · ไฟล์ PDF</p>
+ </header>
+ <main class="bd">
+  <div class="srch" role="search">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+   <input type="search" id="q" placeholder="ชื่อวิชาหรือรหัสวิชา เช่น Math, 751..." inputmode="text" aria-label="ค้นหาชีทสรุป" autocomplete="off" enterkeyhint="search">
+   <button class="clr" id="clr" type="button" aria-label="ล้างคำค้นหา" hidden>×</button>
+  </div>
+  <div class="seg" id="seg" role="group" aria-label="ช่วงสอบ">
+   <button type="button" class="sg" data-e="" aria-pressed="true">ทั้งหมด</button>
+   <button type="button" class="sg" data-e="กลางภาค" aria-pressed="false">Midterm</button>
+   <button type="button" class="sg" data-e="ปลายภาค" aria-pressed="false">Final</button>
+   <button type="button" class="sg" data-e="elective" aria-pressed="false">วิชาเลือก</button>
+  </div>
+  <p class="cnt" id="cnt" aria-live="polite"></p>
+  <div class="list" id="list" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <p class="foot">กดที่ชีทเพื่อดูตัวอย่างและสั่งซื้อ<br>สั่งซื้อแล้ว น้ำตาลจะส่งช่องทางชำระเงินและไฟล์ให้ทางแชท</p>
+ </main>
+</div>
+
+<section class="dt" id="dt" role="dialog" aria-modal="true" aria-labelledby="dtt">
+ <div class="dtp">
+  <div class="bar"><button class="bk" id="back" aria-label="กลับไปรายการชีท"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b id="bart">ชีทสรุป</b></div>
+  <div id="dtb"></div>
+  <div class="done" id="done">
+   <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#482D28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h2>ส่งคำสั่งซื้อแล้ว</h2>
+   <div class="oid" id="oid"></div>
+   <p id="donep">ช่องทางชำระเงินส่งไปในแชทแล้ว<br>โอนตามยอดแล้วส่งสลิปในแชทได้เลยค่ะ</p>
+   <button class="btn" id="close" style="margin-top:8px">กลับไปที่แชท</button>
+  </div>
+ </div>
+ <div class="buy" id="buy"><div class="buyi"><div><small>ราคา</small><strong id="bprice">-</strong></div><button class="btn" id="order">สั่งซื้อ</button></div></div>
+</section>
+
+<div class="cf" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfttl">
+ <div class="cfp">
+  <div class="cfh" aria-hidden="true"></div>
+  <h2 id="cfttl">ยืนยันคำสั่งซื้อ</h2>
+  <div class="cfi" id="cfi"></div>
+  <div class="cft"><span>ราคารวม</span><strong id="cfprice">-</strong></div>
+  <p class="cfn">กดยืนยันแล้ว ระบบจะส่งรายการเข้าแชท LINE พร้อมช่องทางชำระเงิน<br>โอนตามยอดแล้วส่งสลิปในแชท ได้รับไฟล์ PDF ทางแชทค่ะ</p>
+  <div class="cfb"><button class="btn2" id="cfno" type="button">ยกเลิก</button><button class="btn" id="cfok" type="button">ยืนยันสั่งซื้อ</button></div>
+ </div>
+</div>
+
+<div class="zm" id="zm" role="dialog" aria-modal="true" aria-label="ดูรูปขยาย">
+ <div class="zh"><span id="zt">แตะรูปเพื่อซูม</span><button class="zx" id="zx" aria-label="ปิดรูป">×</button></div>
+ <div class="zb" id="zb"><div class="zw" id="zw"><img id="zi" alt=""></div></div>
+</div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า =====
+const API_URL='https://script.google.com/macros/s/AKfycbyOMVH-_nnlTSH-IQsbMKX_FL4K45fWs1fv9MGT_JhJQrVOORdDnXILpkmOeIB5qPnl/exec';
+const LIFF_ID='2013129300-s7Y1Z16a';   // LIFF ID ของหน้าร้านชีท (ตัวใหม่)
+const OA_ID='@882bcwba';
+const PAY_KEYWORD='ขอช่องทางชำระเงิน';  // ตั้งคีย์เวิร์ดนี้ใน LINE OA Manager ให้ตอบกลับด้วย QR พร้อมเพย์
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=s=>String(s).replace(/\s*\(\d+\)\s*$/,'');
+let notes=[],q='',ex='',cur=null,profile={},liffReady=false,inClient=false;
+
+function load(){
+ const demo=/[?&]demo=1/.test(location.search)||!API_URL;
+ (demo?Promise.resolve(DEMO()):fetch(API_URL+'?action=notes').then(r=>r.json()))
+ .then(r=>{notes=(r.notes||[]).map(n=>{const m=String(n.sub).match(/^(.*?)\s*\((\d+)\)\s*$/)||[0,n.sub,''];return{...n,_n:norm(m[1]),_c:m[2]}});drawList()})
+ .catch(()=>{$('list').innerHTML='<div class="msg">โหลดรายการชีทไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้งนะคะ</div>'});
+}
+const norm=t=>String(t||'').toLowerCase().replace(/\s+/g,'');
+function drawList(){
+ const k=norm(q);  // ค้นจากชื่อวิชาหรือรหัสวิชา ตั้งแต่ตัวแรก
+ const ls=notes.filter(n=>(!ex||(ex==='elective'?n.elective:n.exam===ex||n.exam==='ทั้งเทอม'))&&(!k||n._n.startsWith(k)||n._c.startsWith(k)));
+ $('cnt').textContent=k||ex?`พบ ${ls.length} ชีท`:`ทั้งหมด ${notes.length} ชีท`;
+ if(!notes.length){$('list').innerHTML='<div class="msg">ยังไม่มีชีทวางขาย เร็ว ๆ นี้ค่ะ</div>';return}
+ if(!ls.length){$('list').innerHTML=`<div class="msg">${q.trim()?`ไม่พบชีทที่ตรงกับ "${esc(q.trim())}"`:`ยังไม่มีชีท${ex==='elective'?'วิชาเลือก':ex==='กลางภาค'?' Midterm':' Final'} ตอนนี้`}<br>ลองพิมพ์ชื่อวิชาหรือรหัสวิชา เช่น Math หรือ 7512 หรือทักแชทถามน้ำตาลได้เลยค่ะ</div>`;return}
+ $('list').innerHTML=ls.map(n=>`<button class="it" data-id="${esc(n.id)}" aria-label="${esc(n.title)} ราคา ${n.price} บาท ดูตัวอย่าง">
+  <div class="th" style="background-image:url('${esc(n.cover)}')"></div>
+  <div class="inf">
+   <div class="ovl" style="font-size:11px">${esc(short(n.sub))}${n.sub.match(/\d+/)?` <i>· ${n.sub.match(/\d+/)[0]}</i>`:''}</div>
+   <div class="tt">${esc(n.title)}</div>
+   ${n.teacher?`<div class="tc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Section: ${esc(n.teacher)}</div>`:''}
+   ${n.desc?`<div class="ds">${esc(n.desc)}</div>`:''}
+   ${n.elective||n.exam||n.pages?`<div class="meta" style="font-size:12px;padding-top:6px">${n.elective?'<span>วิชาเลือก</span>':''}${n.exam?`<span>${esc(n.exam)}</span>`:''}${n.pages?`<span>${n.pages} หน้า</span>`:''}</div>`:''}
+   <div class="ft"><span class="pr">${n.price} บาท</span><span class="more">ดูตัวอย่าง ›</span></div>
+  </div></button>`).join('');
+}
+$('q').addEventListener('input',()=>{q=$('q').value;$('clr').hidden=!q;drawList()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});
+$('seg').onclick=e=>{const b=e.target.closest('.sg');if(!b)return;ex=b.dataset.e;document.querySelectorAll('.sg').forEach(x=>x.setAttribute('aria-pressed',x===b));drawList()};
+$('clr').onclick=()=>{$('q').value='';q='';$('clr').hidden=true;drawList();$('q').focus()};
+$('list').onclick=e=>{const b=e.target.closest('.it');if(b)openNote(b.dataset.id)};
+
+function openNote(id){
+ cur=notes.find(n=>n.id===id);if(!cur)return;const n=cur;
+ $('bart').textContent=n.title;$('bprice').textContent=n.price+' บาท';
+ $('done').classList.remove('on');$('buy').hidden=false;$('order').disabled=false;$('order').textContent='สั่งซื้อ';
+ const pic=(src,label,cls='')=>src?`<button class="pic ${cls}" data-src="${esc(src)}" data-l="${esc(label)}" aria-label="ขยายรูป${esc(label)}">${cls==='ov'?'<span class="rib" aria-hidden="true">EXAMPLE</span>':''}<img src="${esc(src)}" alt="${esc(label)} ${esc(n.title)}" loading="lazy"><span>${esc(label)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></button>`:'';
+ $('dtb').innerHTML=`
+  <div class="top">${pic(n.cover,'หน้าปก / สารบัญ')}
+   <div class="ti">
+    <div class="ovl">${esc(short(n.sub))}${n.sub.match(/\d+/)?` <i>· ${n.sub.match(/\d+/)[0]}</i>`:''}</div>
+    <h2 id="dtt">${esc(n.title)}</h2>
+    ${n.teacher?`<div class="tc" style="font-size:13.5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>Section: ${esc(n.teacher)}</div>`:''}
+    ${n.exam||n.pages||n.elective?`<div class="meta">${n.elective?'<span>วิชาเลือก</span>':''}${n.exam?`<span>${esc(n.exam)}</span>`:''}${n.pages?`<span>${n.pages} หน้า</span>`:''}</div>`:''}
+   </div>
+  </div>
+  ${n.desc?`<div class="sec"><div style="font-size:14.5px;color:#352316;white-space:pre-line">${esc(n.desc)}</div></div>`:''}
+  ${n.overview?`<div class="sec" style="padding-top:4px"><h3>ภาพรวมทุกหน้า</h3>${pic(n.overview,'ภาพรวมทุกหน้า','ov')}</div>`:''}
+  ${n.toc&&n.toc.length?`<div class="sec" style="padding-top:4px"><h3>เนื้อหาในชีท</h3><ul class="toc">${n.toc.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+  <div class="sec" style="padding-top:4px"><div class="note">ได้เป็นไฟล์ PDF ส่งทางแชท LINE หลังชำระเงิน<br>ไฟล์มีลายน้ำ ใช้ส่วนตัวเท่านั้น ห้ามแจกต่อนะคะ</div></div>`;
+ $('dtb').hidden=false;$('dt').classList.add('open');$('dt').scrollTop=0;document.body.style.overflow='hidden';
+ history.pushState({d:1},'');setTimeout(()=>$('back').focus(),0);
+}
+function closeNote(){$('dt').classList.remove('open');document.body.style.overflow='';const b=cur&&document.querySelector(`.it[data-id="${cur.id}"]`);if(b)b.focus()}
+$('back').onclick=()=>history.state&&history.state.d?history.back():closeNote();
+addEventListener('popstate',()=>{if($('zm').classList.contains('open'))closeZoom();else if($('dt').classList.contains('open'))closeNote()});
+
+// ซูมรูป
+$('dtb').onclick=e=>{const p=e.target.closest('.pic');if(!p)return;$('zi').src=p.dataset.src;$('zi').alt=p.dataset.l;$('zt').textContent=p.dataset.l+' · แตะรูปเพื่อซูม';$('zb').classList.remove('big');$('zw').classList.toggle('wm',p.classList.contains('ov'));$('zm').classList.add('open');$('zx').focus()};
+$('zi').onclick=e=>{const zb=$('zb'),big=!zb.classList.contains('big'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zb.classList.toggle('big',big);
+ if(big){zb.scrollLeft=fx*zb.scrollWidth-zb.clientWidth/2;zb.scrollTop=fy*zb.scrollHeight-zb.clientHeight/2}};
+function closeZoom(){$('zm').classList.remove('open')}
+$('zx').onclick=closeZoom;
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('cf').classList.contains('open'))closeCf();else if($('zm').classList.contains('open'))closeZoom();else if($('dt').classList.contains('open'))$('back').click()});
+
+// สั่งซื้อ → ส่งการ์ดเข้าแชท
+function orderText(n,oid){return ['🛒 สั่งซื้อชีทสรุป',`เลขที่: ${oid}`,`ชีท: ${n.title}`,`วิชา: ${n.sub}`,...(n.teacher?[`Section: ${n.teacher}`]:[]),...(n.exam?[`ช่วงสอบ: ${n.exam}`]:[]),`ราคา: ${n.price} บาท`].join('\n')}
+function flexOrder(n,oid){
+ const T=(t,o={})=>({type:'text',text:String(t||'-'),wrap:true,size:'sm',color:'#352316',...o});
+ const row=(k,v,o)=>({type:'box',layout:'baseline',spacing:'md',contents:[T(k,{color:'#7A6555',flex:3}),T(v,{flex:7,...o})]});
+ return{type:'flex',altText:`🛒 สั่งซื้อชีทสรุป · ${n.title}`.slice(0,390),contents:{type:'bubble',size:'mega',
+  header:{type:'box',layout:'vertical',backgroundColor:'#482D28',paddingAll:'20px',spacing:'xs',contents:[
+   T('Econ tutor by Namtan',{color:'#CDBCAD',size:'xs'}),T('สั่งซื้อชีทสรุป',{color:'#FFFFFF',size:'lg',weight:'bold'})]},
+  body:{type:'box',layout:'vertical',paddingAll:'20px',spacing:'md',contents:[
+   row('เลขที่',oid,{color:'#7A6555'}),row('ชีท',n.title,{weight:'bold'}),row('วิชา',n.sub),...(n.teacher?[row('Section',n.teacher)]:[]),...(n.exam?[row('ช่วงสอบ',n.exam)]:[]),
+   {type:'separator',color:'#E9E0D5',margin:'lg'},
+   {type:'box',layout:'baseline',margin:'lg',spacing:'md',contents:[T('ราคา',{color:'#7A6555',flex:3}),T(n.price+' บาท',{flex:7,weight:'bold',color:'#482D28',size:'md'})]}]},
+  footer:{type:'box',layout:'vertical',backgroundColor:'#F7F2EB',paddingAll:'14px',spacing:'xs',contents:[
+   T('โอนตามยอดนี้ แล้วส่งสลิปในแชทได้เลย',{size:'xs',color:'#7A6555',align:'center'}),T('ส่งไฟล์ PDF ทางแชทช่วง 09:00–21:00',{size:'xs',color:'#7A6555',align:'center'})]},
+  styles:{footer:{separator:false}}}};
+}
+// สั่งซื้อ → หน้ายืนยัน → บันทึกลงชีต + ส่งการ์ดเข้าแชท
+$('order').onclick=()=>{const n=cur;if(!n)return;
+ $('cfi').innerHTML=`<div class="th" style="background-image:url('${esc(n.cover)}')"></div><div class="inf">
+  <div class="ovl" style="font-size:11px">${esc(short(n.sub))}${n.sub.match(/\d+/)?` <i>· ${n.sub.match(/\d+/)[0]}</i>`:''}</div>
+  <div class="tt" style="font-size:15px">${esc(n.title)}</div>
+  ${n.teacher?`<div class="tc">Section: ${esc(n.teacher)}</div>`:''}
+  ${n.elective||n.exam||n.pages?`<div style="font-size:12px;color:#7A6555">${[n.elective?'วิชาเลือก':'',n.exam,n.pages?n.pages+' หน้า':''].filter(Boolean).map(esc).join(' · ')}</div>`:''}</div>`;
+ $('cfprice').textContent=n.price+' บาท';$('cfok').disabled=false;$('cfok').textContent='ยืนยันสั่งซื้อ';
+ $('cf').classList.add('open');$('cfok').focus()};
+function closeCf(){$('cf').classList.remove('open');$('order').focus()}
+$('cfno').onclick=closeCf;
+$('cf').onclick=e=>{if(e.target===$('cf'))closeCf()};
+function newOid(){const d=new Date(),z=x=>String(x).padStart(2,'0'),c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ return 'NS'+String(d.getFullYear()).slice(2)+z(d.getMonth()+1)+z(d.getDate())+'-'+[...Array(3)].map(()=>c[Math.floor(Math.random()*c.length)]).join('')}
+function logOrder(n,oid){ // บันทึกลงแท็บ "คำสั่งซื้อชีท" (ไม่รอนานเกิน 5 วินาที)
+ const body=JSON.stringify({action:'order',oid,noteId:n.id,title:n.title,sub:n.sub,teacher:n.teacher||'',exam:n.exam||'',price:n.price,lineName:profile.displayName||'',lineUserId:profile.userId||''});
+ return Promise.race([fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{}),new Promise(r=>setTimeout(r,5000))]);
+}
+$('cfok').onclick=async()=>{
+ const n=cur;if(!n)return;const oid=newOid();
+ $('cfok').disabled=true;$('cfok').textContent='กำลังส่ง…';
+ if(window.__demoMode){try{parent.postMessage({type:'order',oid,title:n.title,price:n.price},'*')}catch(e){}setTimeout(()=>{$('cf').classList.remove('open');showDone(oid)},500);return}
+ await logOrder(n,oid);
+ if(liffReady&&inClient){
+  const pay={type:'text',text:PAY_KEYWORD}; // ข้อความนี้ทำให้ OA ตอบกลับช่องทางชำระเงินอัตโนมัติ
+  try{await liff.sendMessages([flexOrder(n,oid),pay])}catch(e){
+   try{await liff.sendMessages([{type:'text',text:orderText(n,oid)},pay])}catch(e2){$('cf').classList.remove('open');openOaChat(n,oid);return}}
+  $('cf').classList.remove('open');showDone(oid);
+ }else{$('cf').classList.remove('open');openOaChat(n,oid)}
+};
+function openOaChat(n,oid){location.href='https://line.me/R/oaMessage/'+encodeURIComponent(OA_ID)+'/?'+encodeURIComponent(orderText(n,oid))}
+function showDone(oid){$('oid').innerHTML=`เลขที่คำสั่งซื้อ <b>${esc(oid)}</b>`;$('dtb').hidden=true;$('buy').hidden=true;$('done').classList.add('on');$('dt').scrollTop=0;$('close').focus()}
+$('close').onclick=()=>{if(liffReady&&inClient)liff.closeWindow();else{history.state&&history.state.d?history.back():closeNote()}};
+
+async function initLiff(){
+ if(!window.liff||LIFF_ID.startsWith('PASTE'))return;
+ try{await liff.init({liffId:LIFF_ID});liffReady=true;inClient=liff.isInClient();
+  if(inClient&&!liff.isLoggedIn())liff.login();
+  if(liff.isLoggedIn())profile=await liff.getProfile().catch(()=>({}));}catch(e){console.warn('LIFF',e)}
+}
+
+// ตัวอย่างสำหรับดูหน้าตา (เปิดด้วย ?demo=1)
+function DEMO(){
+ window.__demoMode=true;
+ const img=(t,c,b)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="${b}"/><rect x="40" y="40" width="520" height="140" rx="14" fill="${c}"/><text x="70" y="125" font-family="sans-serif" font-size="${Math.min(36,Math.floor(720/t.length))}" font-weight="700" fill="#fff">${t}</text>${[...Array(9)].map((_,i)=>`<rect x="70" y="${230+i*55}" width="${300+((i*97)%160)}" height="16" rx="8" fill="${c}" opacity=".25"/>`).join('')}</svg>`);
+ const ov=(c)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#fff"/>${[...Array(21)].map((_,i)=>`<g transform="translate(${36+(i%7)*222},${40+Math.floor(i/7)*315})"><rect width="195" height="265" fill="#FAF7F3" stroke="#E0D4C6"/>${[...Array(8)].map((_,j)=>`<rect x="16" y="${22+j*28}" width="${100+((i+j)*37)%70}" height="8" rx="4" fill="${c}" opacity=".35"/>`).join('')}</g>`).join('')}</svg>`);
+ return{notes:[
+  {id:'d1',sub:'Math Econ (751209)',title:'สรุป Math Econ กลางภาค',teacher:'อ.ชนิดา',exam:'กลางภาค',price:59,pages:24,desc:'สรุปสูตรและวิธีทำครบทุกบทก่อนกลางภาค พร้อมตัวอย่างโจทย์และเทคนิคจำสูตร',toc:['บทที่ 1 Functions & Graphs','บทที่ 2 Limits & Continuity','บทที่ 3 Derivatives','บทที่ 4 Applications in Economics'],cover:img('MATH ECON · MID','#482D28','#F7F2EB'),overview:ov('#482D28')},
+  {id:'d2',sub:'Math Econ (751209)',title:'สรุป Math Econ ปลายภาค',teacher:'อ.ชนิดา',exam:'ปลายภาค',price:59,pages:28,desc:'Optimization, Integration และ Matrix สรุปเป็นขั้นตอน อ่านง่าย',toc:['บทที่ 5 Optimization','บทที่ 6 Integration','บทที่ 7 Matrix Algebra'],cover:img('MATH ECON · FINAL','#885D43','#F7F2EB'),overview:ov('#885D43')},
+  {id:'d3',sub:'Gen Math (206171)',title:'สรุป Gen Math กลางภาค',teacher:'อ.วีระพงษ์',exam:'กลางภาค',price:49,pages:20,desc:'ทบทวนพื้นฐานแคลคูลัสสำหรับปี 1',toc:['Limits','Derivatives','Applications'],cover:img('GEN MATH · MID','#6B4430','#F0E8DC'),overview:ov('#6B4430')},
+  {id:'d4',sub:'Stat Econ (751304)',title:'สรุป Stat Econ กลางภาค',teacher:'อ.ปิยะนุช',exam:'กลางภาค',price:59,pages:22,desc:'Probability, Distributions และ Sampling พร้อมตารางสูตร',toc:['Probability','Random Variables','Sampling Distributions'],cover:img('STAT ECON · MID','#352316','#F7F2EB'),overview:ov('#352316')},
+  {id:'d5',sub:'Game Theory (751399)',elective:true,title:'สรุป Game Theory กลางภาค',teacher:'อ.ธนากร',exam:'กลางภาค',price:59,pages:18,desc:'เกมแบบ Normal form, Nash Equilibrium และ Extensive form พร้อมตัวอย่างโจทย์',toc:['Normal-form Games','Nash Equilibrium','Mixed Strategies','Extensive-form Games'],cover:img('GAME THEORY · MID','#885D43','#F0E8DC'),overview:ov('#885D43')}]};
+}
+initLiff();load();
+</script>
+</body>
+</html>
